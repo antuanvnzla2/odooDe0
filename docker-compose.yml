@@ -16,7 +16,7 @@ services:
       - HOST=db
       - USER=odoo
       - PASSWORD=odoo
-    command: odoo -d proves -i venda_entrades_segures --dev=all
+    command: odoo -d proves -i matenimiento --dev=all
     tty: true
 
   db:
