@@ -18,6 +18,9 @@ services:
       - PASSWORD=odoo
     command: odoo -d proves -i matenimiento --dev=all
     tty: true
+    networks:
+      - dam_ai
+      - erp_backend
 
   db:
     container_name: postgresql
@@ -30,7 +33,17 @@ services:
       - POSTGRES_PASSWORD=odoo
     volumes:
       - odoo-db-data:/var/lib/postgresql/data
+    networks:
+      - erp_backend
 
 volumes:
   odoo-web-data:
   odoo-db-data:
+
+networks:
+  erp_backend:
+    driver: bridge
+    internal: true
+  dam_ai:
+    name: dam-ai-net
+    external: true
